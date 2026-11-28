@@ -4,7 +4,7 @@
 {% block content %}
 <div class="crumb">My Orders</div>
 <h1>My Orders</h1>
-<p class="lead">Follow your orders. Pay by card here once an order is Ready.</p>
+<p class="lead">Follow your orders and check payment status.</p>
 
 <div class="box">
   <table>
@@ -14,14 +14,14 @@
       <td><b>{{ v.order.orderID }}</b></td>
       <td>{{ v.order.orderDate }}</td>
       <td class="small">{% for l in v.lines %}{{ l.quantity }} × {{ l.menuItem.name }}{{ ', ' if not loop.last }}{% endfor %}</td>
-      <td class="num">{{ money(v.order.orderTotal) }}</td>
+      <td class="num">{{ money(v.order.orderTotal) }}{% if v.order.discountAmount %}<div class="small muted">Promotion{% if v.promotion %}: {{ v.promotion.title }}{% if v.promotion.promotionCode %} ({{ v.promotion.promotionCode }}){% endif %}{% endif %} −{{ money(v.order.discountAmount) }}</div>{% endif %}</td>
       <td>{{ status(v.order.orderStatus) }}</td>
       <td class="small">{{ row.payment }}</td>
       <td class="small">{{ v.pickup or '—' }}</td>
       <td>
         {% if v.order.orderStatus in ('Ready', 'Declined') %}
           <a class="btn primary sm" href="{{ url_for('site_pay', orderID=v.order.orderID) }}">Pay now</a>
-        {% elif v.order.orderStatus in ('Paid', 'Completed') %}
+        {% elif row.payment == 'Paid' or v.order.orderStatus in ('Paid', 'Completed') %}
           <a class="btn sm" href="{{ url_for('site_receipt', orderID=v.order.orderID) }}">Receipt</a>
         {% elif v.order.orderStatus == 'In process' %}
           <a class="btn sm" href="{{ url_for('cart') }}">Open cart</a>

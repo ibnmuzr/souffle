@@ -60,14 +60,14 @@ class Customer(Person):
         from .order_handler import OrderHandler
         return OrderHandler(customer=self).submitOrder(orderID)
 
-    def payOrder(self, orderID: str, paymentInfo) -> bool:
+    def payOrder(self, orderID: str, paymentInfo, beforeKitchen: bool = False) -> bool:
         """Sequence diagrams "Pay by Card" / "Pay by Cash": total := calculateTotal(orderID),
         then confirmOrder(orderID) with the card or cash payment. True if approved."""
         order = load_order(orderID)
         if order.customerID != self.customerID:
             raise ValueError(f"Order {orderID} is not {self.getFullName()}'s order.")
         order.calculateTotal(orderID)
-        return order.confirmOrder(orderID, paymentInfo)
+        return order.confirmOrder(orderID, paymentInfo, beforeKitchen=beforeKitchen)
 
     def updateProfile(self, customerID: int, updatedInfo: Customer) -> bool:
         """Copy the new contact information into the customer's profile."""
@@ -78,10 +78,11 @@ class Customer(Person):
         return True
 
     def sharePromotion(self, title: str, discountType: str, discountValue: int,
-                       startDate: date, endDate: date) -> None:
+                       startDate: date, endDate: date, promotionCode: str = "") -> None:
         """The customer receives a shared promotion."""
         off = f"{discountValue}% off" if discountType == "percentage" else f"${discountValue} off"
-        print(f"  [to {self.getFullName()}] {title}: {off}, {startDate} to {endDate}")
+        code = f", code {promotionCode}" if promotionCode else ""
+        print(f"  [to {self.getFullName()}] {title}: {off}{code}, {startDate} to {endDate}")
 
     def viewOrderHistory(self, customerID: int) -> List[Order]:
         """Return the customer's orders, newest first.
