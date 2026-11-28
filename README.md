@@ -18,6 +18,7 @@ BTM 495 team project (Fall 2026). This is a prototype of the to-be system for So
 | 2 | Names and signatures match the **Milestone 5 implementation class diagram**; one main menu (`app.py`) opens every screen | Done |
 | 2 | **Web frontend** (`web_app.py`) following the **Milestone 6 HCI design**: customer website and employee portal, every wireframe screen and wireflow, calling the same class operations as the terminal screens | Done |
 | Final | Milestone 5 feedback: `OrderHandler.pendingReason`, `Order.cancellationReason`, `SalesReport.orderLines` / `unitsByItem` / `salesByDay` and `Customer.orders` are attributes of their classes; `Order.customerID` and `Order.storeID` are the order's Customer and Store references; running the same sales report again starts from zero | Done |
+| Final | **Promotion code at checkout** (code FALL15 = Fall Latte Days, 15% off) and **card payment at checkout** before the order goes to the kitchen (refunded if the order is cancelled); the sales report shows the total discounts; an employee's cancellation can be approved on the same screen by choosing the manager and typing their password | Done |
 
 Every operation in the Milestone 5 class diagram is in the code with the same name and parameters, and all of them are implemented.
 
@@ -47,7 +48,7 @@ The web frontend follows the **Milestone 6 HCI design** (wireframes and wireflow
 | Customer website | http://127.0.0.1:5000 | Home, Menu, Cart (Order Summary), Select Payment Method, Order Confirmed, My Orders, Pay by Card (Secure Card Payment, Enter Payment Information, Payment Status, Payment Successful) |
 | Employee portal | http://127.0.0.1:5000/portal | Sign-in, Dashboard, Orders, Kitchen, Menu, My Profile; Manager: Inventory, Accounts, Promotions, Reports |
 
-Employee portal sign-in: `sam.t` / `changeme` (employee) or `alex.m` / `manager123` (manager). Manager approval of a cancellation: manager ID `1`, password `manager123`. The website is signed in as the customer Jordan Lee.
+Employee portal sign-in: `sam.t` / `changeme` (employee) or `alex.m` / `manager123` (manager). Manager approval of a cancellation: choose Alex M. (manager ID 1) and type `manager123`. Promotion code on the website cart: `FALL15`. The website is signed in as the customer Jordan Lee.
 
 ### Employee portal roles
 
@@ -82,7 +83,7 @@ The customer and employee menus use responsive cards with consistently cropped i
 
 Differences from the wireframes, kept so the prototype follows the class diagram and state machine:
 - **Taxes**: the wireframes show GST and QST lines. The classes do not calculate taxes, so the pages show the subtotal, the promotion discount and the total that is actually charged.
-- **Pay by card online**: the order state machine allows a payment only once an order is Ready. The customer chooses card at checkout, the order goes to the kitchen, and the card screens (03 to 06) open from My Orders when the order is Ready.
+- **Pay by card online**: the customer pays by card at checkout, before the order goes to the kitchen (`payOrder(orderID, paymentInfo, beforeKitchen=True)`). The order becomes Paid when the kitchen marks it Ready. Cash is paid at the counter once the order is Ready.
 - **Order IDs** are the database IDs (`ORD-0016`) instead of `#SF1025`. Statuses are those of the state machine; the filter's "Pending" groups In process, Entered, Ordered and Sent.
 - **Card details** are only checked for format and are never stored; the terminal is simulated. A "simulate a declined card" box lets you test the declined path.
 - **Special instructions** are kept per item (as in `OrderLine`), so they are entered with each item rather than once per order.
@@ -136,7 +137,7 @@ An order can be paid once it is Ready (order state machine). A cancelled paid or
 ## Manage Promotions (UC 05)
 
 - `createPromotion(...)` fills in a new promotion; `saveDraft` keeps it as a draft, `editDraft` changes a draft, `sharePromotion(promotionID, sharingChannel)` shares it with every customer (`Customer.sharePromotion`).
-- `isValid(promotionID)`: shared and today is within its dates. `getPromotion`, `getDiscountType`, `getDiscountValue` are used by `Order.calculateDiscount`; `trackEngagement` counts the orders that used it.
+- `isValid(promotionID)`: shared and today is within its dates. `getPromotion`, `getDiscountType`, `getDiscountValue` are used by `Order.calculateDiscount`; `trackEngagement` counts the orders that used it. A promotion can have a customer code (`setPromotionCode`); the website finds it with `getPromotionByCode` and applies it with `applyPromotion`.
 
 ## Manage Inventory (UC 04)
 

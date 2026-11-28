@@ -158,6 +158,13 @@ def payment_status(order):
         order.orderStatus, "Awaiting Payment")
 
 
+def approval_managers():
+    """The managers who can approve a cancellation, for the Manager list on wireframe 03."""
+    return [{"managerID": r["managerID"], "name": f"{r['firstName']} {r['lastName']}"}
+            for r in query("SELECT m.managerID, p.firstName, p.lastName FROM managers m "
+                           "JOIN persons p ON p.personID = m.personID ORDER BY m.managerID")]
+
+
 def approved_payment(orderID):
     rows = query("SELECT p.*, c.cardType, h.cashReceived, h.changeDue, r.receiptNumber, r.date "
                  "AS receiptDate FROM payments p "
@@ -246,7 +253,7 @@ def page_globals():
         cart_count = rows[0][0]
     return {"staff": current_staff(), "today": date.today(), "cart_count": cart_count,
             "website_customer": load_customer(CUSTOMER_ID).getFullName(),
-            "type_labels": ORDER_TYPE_LABELS}
+            "type_labels": ORDER_TYPE_LABELS, "approval_managers": approval_managers()}
 
 
 # ============================================================================================
@@ -958,7 +965,7 @@ def approve_cancellation(orderID):
         flash(f"Cancellation rejected. Order {order.orderID} is unchanged.", "info")
         return redirect(url_for("track_order", orderID=order.orderID))
     h = handler()
-    was_paid = order.orderStatus == "Paid"
+    was_paid = approved_payment(order.orderID) is not None   # paid at the counter or at checkout
     h.enterReason(reason or "Cancelled with manager approval")
     approved, printed, error = run(h.approveCancellation, order.orderID,
                                    to_int(request.form.get("managerID"), -1),
