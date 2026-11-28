@@ -184,12 +184,10 @@ class SalesReport(Report):
     totalRevenue: float = 0.0
     unitSold: int = 0
     averageOrderTotal: float = 0.0
-extra-changes
     totalDiscounts: float = 0.0
     orderLines: list = field(default_factory=list)    # order lines of the period: (orderID, quantity)
     unitsByItem: dict = field(default_factory=dict)   # menu item name -> units sold
     salesByDay: dict = field(default_factory=dict)    # day -> sales total of that day
-    main
 
     REPORT_NAME = "Sales"
 
@@ -203,10 +201,8 @@ extra-changes
         self._set_period(startDate, endDate, storeID)
         self.orders = [order_from_row(row)
                        for row in self._completed_orders(storeID, startDate, endDate)]
-extra-changes
         self.totalDiscounts = round(sum(order.discountAmount for order in self.orders), 2)
         self.orderTotals = {}            # start fresh when the same report is run again
-        main
         # loop [for each order in the period]
         for order in self.orders:
             self.orderTotals[order.orderID] = order.calculateTotal(order.orderID)
