@@ -19,6 +19,7 @@ BTM 495 team project (Fall 2026). This is a prototype of the to-be system for So
 | 2 | **Web frontend** (`web_app.py`) following the **Milestone 6 HCI design**: customer website and employee portal, every wireframe screen and wireflow, calling the same class operations as the terminal screens | Done |
 | Final | Milestone 5 feedback: `OrderHandler.pendingReason`, `Order.cancellationReason`, `SalesReport.orderLines` / `unitsByItem` / `salesByDay` and `Customer.orders` are attributes of their classes; `Order.customerID` and `Order.storeID` are the order's Customer and Store references; running the same sales report again starts from zero | Done |
 | Final | **Promotion code at checkout** (code FALL15 = Fall Latte Days, 15% off) and **card payment at checkout** before the order goes to the kitchen (refunded if the order is cancelled); the sales report shows the total discounts; an employee's cancellation can be approved on the same screen by choosing the manager and typing their password | Done |
+| Final | Website **My Profile** page (the signed-in customer, contact details, recent orders); the **All** filter of Manage Orders also lists cancelled orders | Done |
 
 Every operation in the Milestone 5 class diagram is in the code with the same name and parameters, and all of them are implemented.
 
@@ -45,7 +46,7 @@ The web frontend follows the **Milestone 6 HCI design** (wireframes and wireflow
 
 | Interface | Address | Pages |
 |---|---|---|
-| Customer website | http://127.0.0.1:5000 | Home, Menu, Cart (Order Summary), Select Payment Method, Order Confirmed, My Orders, Pay by Card (Secure Card Payment, Enter Payment Information, Payment Status, Payment Successful) |
+| Customer website | http://127.0.0.1:5000 | Home, Menu, Cart (Order Summary), Select Payment Method, Order Confirmed, My Orders, My Profile (who is signed in), Pay by Card (Secure Card Payment, Enter Payment Information, Payment Status, Payment Successful) |
 | Employee portal | http://127.0.0.1:5000/portal | Sign-in, Dashboard, Orders, Kitchen, Menu, My Profile; Manager: Inventory, Accounts, Promotions, Reports |
 
 Employee portal sign-in: `sam.t` / `changeme` (employee) or `alex.m` / `manager123` (manager). Manager approval of a cancellation: choose Alex M. (manager ID 1) and type `manager123`. Promotion code on the website cart: `FALL15`. The website is signed in as the customer Jordan Lee.
@@ -188,7 +189,7 @@ manage_promotions.py    Interactive Manage Promotions screen for the manager
 manage_inventory.py     Interactive Manage Inventory screen for the manager
 create_reports.py       Interactive Create Reports menu for the manager
 web_app.py              Web frontend (Milestone 6 HCI design), calling the classes in models/
-templates/site/         Customer website pages (Home, Menu, Order Summary, checkout, My Orders)
+templates/site/         Customer website pages (Home, Menu, Order Summary, checkout, My Orders, My Profile)
 templates/portal/       Employee portal pages (one per wireframe screen)
 templates/pay/          Card payment screens shared by the website and the portal
 static/style.css        Styles of the web frontend (black and white, as in the wireframes)

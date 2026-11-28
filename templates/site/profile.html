@@ -1,0 +1,31 @@
+{% extends "site/base.html" %}
+{% from "macros.html" import money, status %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="crumb">My Profile</div>
+<h1>My Profile</h1>
+<p class="lead">You are signed in as <b>{{ customer.getFullName() }}</b>.</p>
+
+<div class="box">
+  <div class="box-head">Customer details</div>
+  <table>
+    <tr><th style="width:220px">Name</th><td>{{ customer.getFullName() }}</td></tr>
+    <tr><th>Customer ID</th><td>{{ customer.customerID }}</td></tr>
+    <tr><th>Email</th><td>{{ customer.email or '—' }}</td></tr>
+    <tr><th>Phone</th><td>{{ customer.phone or '—' }}</td></tr>
+    <tr><th>Orders placed</th><td>{{ customer.orders | length }}</td></tr>
+  </table>
+</div>
+
+<div class="box">
+  <div class="box-head">Recent orders <a class="btn sm" href="{{ url_for('my_orders') }}">See all in My Orders</a></div>
+  <table>
+    <tr><th>Order ID</th><th>Date</th><th class="num">Total (CAD)</th><th>Status</th></tr>
+    {% for o in customer.orders[:5] %}
+    <tr><td><b>{{ o.orderID }}</b></td><td>{{ o.orderDate }}</td><td class="num">{{ money(o.orderTotal) }}</td><td>{{ status(o.orderStatus) }}</td></tr>
+    {% else %}
+    <tr><td colspan="4" class="empty">You have no orders yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

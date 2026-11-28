@@ -474,6 +474,14 @@ def my_orders():
     return render_template("site/my_orders.html", orders=orders)
 
 
+@app.route("/profile")
+def site_profile():
+    """The signed-in customer's profile: who is signed in, contact details and recent orders."""
+    customer = load_customer(CUSTOMER_ID)
+    customer.viewOrderHistory(CUSTOMER_ID)        # fills customer.orders (Customer "places" Order)
+    return render_template("site/profile.html", customer=customer)
+
+
 @app.route("/my-orders/<orderID>/pay", methods=["GET", "POST"])
 def site_pay(orderID):
     """Pay by Card wireframe 02 - Select Payment Method for an order that is Ready."""
@@ -704,8 +712,7 @@ def orders():
     if group in STATUS_GROUPS:
         rows = [r for r in rows if r["orderStatus"] in STATUS_GROUPS[group][1]]
     else:
-        group = "all"
-        rows = [r for r in rows if r["orderStatus"] != "Cancelled"]
+        group = "all"                     # every order of the store, cancelled ones included
     return render_template("portal/orders.html", orders=rows, group=group, groups=STATUS_GROUPS)
 
 
