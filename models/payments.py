@@ -1,6 +1,6 @@
 """Payments (Process Payments use case): Payment (base class), CardPayment, CashPayment, Receipt.
 
-processPayment follows the Milestone 5 method specification 01:
+processPayment follows the Milestone 5 method specification 02:
     card: authorized := authorizeCard(); [authorized] valid := validatePayment(paymentID)
     cash: valid := validatePayment(paymentID); [valid] changeDue := calculateChange(total, cashReceived)
     [valid] generateReceipt(orderID, paymentID), printReceipt(orderID, paymentID): "Approved", True
@@ -56,7 +56,7 @@ class Payment:
         return self
 
     def processPayment(self, paymentID: int) -> bool:
-        """Method specification 01: True ("Approved") or False ("Declined")."""
+        """Method specification 02: True ("Approved") or False ("Declined")."""
         valid = self._check(paymentID)
         self.status = "Approved" if valid else "Declined"
         with closing(get_connection()) as conn:

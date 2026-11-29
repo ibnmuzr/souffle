@@ -5,7 +5,7 @@ objects. Its attributes describe the order it is working on right now, so they l
 memory while the app runs and are not stored in their own table.
 
 Sequence diagrams (Milestone 4, Manage Orders; approveCancellation follows the
-Milestone 5 method specification 02):
+Milestone 5 method specification 01):
     Create and Submit Order   startOrder -> loop [each item] checkAvailability, addItem
                               -> reviewOrder -> submitOrder
     Modify Order              selectOrder -> modifyOrder -> confirmChanges
@@ -132,7 +132,7 @@ class OrderHandler:
         return self.pendingReason
 
     def approveCancellation(self, orderID: str, managerID: int, accountPassword: str) -> bool:
-        """Method specification 02 (Milestone 5). True if the cancellation was approved and
+        """Method specification 01 (Milestone 5). True if the cancellation was approved and
         done; False if it was refused (nothing changes)."""
         from .accounts import account_of_manager
         from .payments import payment_of_order

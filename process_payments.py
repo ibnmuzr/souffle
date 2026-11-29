@@ -1,7 +1,7 @@
 """Process Payments (UC 02): interactive pay screen at the counter.
 
 The employee picks an order that is Ready (or whose payment was Declined) and the
-customer pays by card or cash. The payment runs the Milestone 5 method specification 01
+customer pays by card or cash. The payment runs the Milestone 5 method specification 02
 (processPayment): approved -> receipt printed, order Paid; declined -> try again.
 
 Run from the project folder:  python3 process_payments.py

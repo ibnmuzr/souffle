@@ -963,7 +963,7 @@ def cancel_order(orderID):
 @staff_required
 def approve_cancellation(orderID):
     """Wireframe 03 - Cancellation Approval: approveCancellation(orderID, managerID,
-    accountPassword) (Milestone 5 method specification 02)."""
+    accountPassword) (Milestone 5 method specification 01)."""
     order = find_order(orderID)
     if order is None:
         return redirect(url_for("orders"))
@@ -1130,7 +1130,7 @@ def cash_payment(orderID):
 @staff_required
 def cash_confirm(orderID):
     """Confirm Payment: Customer.payOrder(orderID, CashPayment) -> confirmOrder ->
-    processPayment -> generateReceipt, printReceipt, recordSale (method specification 01)."""
+    processPayment -> generateReceipt, printReceipt, recordSale (method specification 02)."""
     order = find_order(orderID)
     if order is None:
         return redirect(url_for("orders"))
