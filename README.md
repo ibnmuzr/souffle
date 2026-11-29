@@ -12,7 +12,7 @@ BTM 495 team project (Fall 2026). This is a prototype of the to-be system for So
 | 2 | **Manage Inventory (UC 04)** works end to end: view the inventory (search, below-minimum filter) and update a quantity, matching the Milestone 4 sequence diagrams | Done |
 | 2 | Sales report adds units sold per menu item and sales per day (`compileSalesFigures`, Milestone 5 method specification) | Done |
 | 2 | **Manage Orders (UC 01)** works end to end: create and submit, modify, cancel (manager approval once the kitchen has started), track and complete. Order states follow the Milestone 4 order state machine; `approveCancellation` and `calculateDiscount` follow the Milestone 5 method specifications | Done |
-| 2 | **Process Payments (UC 02)**: card and cash, declined payments (card not authorized, not enough cash), receipts, refunds, following the Milestone 5 method specification 01 | Done |
+| 2 | **Process Payments (UC 02)**: card and cash, declined payments (card not authorized, not enough cash), receipts, refunds, following the Milestone 5 method specification 02 | Done |
 | 2 | **Manage Employee Accounts (UC 03)** and **Manage Promotions (UC 05)**: create, validate (invalid information is refused), modify, delete accounts; create, save and edit drafts, share, validate and track promotions | Done |
 | 2 | Every operation of every class is implemented | Done |
 | 2 | Names and signatures match the **Milestone 5 implementation class diagram**; one main menu (`app.py`) opens every screen | Done |
@@ -49,7 +49,7 @@ The web frontend follows the **Milestone 6 HCI design** (wireframes and wireflow
 | Customer website | http://127.0.0.1:5000 | Home, Menu, Cart (Order Summary), Select Payment Method, Order Confirmed, My Orders, My Profile (who is signed in), Pay by Card (Secure Card Payment, Enter Payment Information, Payment Status, Payment Successful) |
 | Employee portal | http://127.0.0.1:5000/portal | Sign-in, Dashboard, Orders, Kitchen, Menu, My Profile; Manager: Inventory, Accounts, Promotions, Reports |
 
-Employee portal sign-in: `sam.t` / `changeme` (employee) or `alex.m` / `manager123` (manager). Manager approval of a cancellation: choose Alex M. (manager ID 1) and type `manager123`. Promotion code on the website cart: `FALL15`. The website is signed in as the customer Jordan Lee.
+Employee portal sign-in: `sam.t` / `changeme` (employee) or `alex.m` / `manager123` (manager). Manager approval of a cancellation: choose Alex Martin (manager ID 1) and type `manager123`. Promotion code on the website cart: `FALL15`. The website is signed in as the customer Jordan Lee.
 
 ### Employee portal roles
 
@@ -112,14 +112,14 @@ Order states (Milestone 4 order state machine): In process → Entered → Order
 
 Business rules used:
 - Items can only change before the kitchen starts (In process, Entered, Ordered or Sent).
-- Cancelling an order the kitchen has not started needs no manager. Once it has started (In progress, Ready, Paid or Declined), a manager must approve with their ID and password (Milestone 5 method specification 02). A paid order is refunded.
+- Cancelling an order the kitchen has not started needs no manager. Once it has started (In progress, Ready, Paid or Declined), a manager must approve with their ID and password (Milestone 5 method specification 01). A paid order is refunded.
 - An order can only be completed once it is paid.
 
 Sample logins: employee Sam (`sam.t` / `changeme`), manager Alex (manager ID 1, password `manager123`).
 
 ## Process Payments (UC 02)
 
-Follows the Milestone 4 "Pay by Card" and "Pay by Cash" sequence diagrams and the Milestone 5 method specification 01:
+Follows the Milestone 4 "Pay by Card" and "Pay by Cash" sequence diagrams and the Milestone 5 method specification 02:
 
 `Customer.payOrder(orderID, paymentInfo)` → `Order.calculateTotal(orderID)` → `Order.confirmOrder(orderID, paymentInfo)` → `create(total)` → `processPayment(paymentID)`:
 - **Card**: `authorizeCard()`, then `validatePayment(paymentID)`. The terminal is simulated: debit and credit cards up to $300 are authorized, anything else is declined.
