@@ -135,11 +135,6 @@ An order can be paid once it is Ready (order state machine). A cancelled paid or
 - `modifyAccount(accountID)` → `updateAccount(...)` (False and nothing saved if invalid); `deleteAccount(accountID)`.
 - `verifyAccountPassword(accountPassword)` is used by the manager's cancellation approval. `Employee.login` / `logout`.
 
-## Manage Promotions (UC 05)
-
-- `createPromotion(...)` fills in a new promotion; `saveDraft` keeps it as a draft, `editDraft` changes a draft, `sharePromotion(promotionID, sharingChannel)` shares it with every customer (`Customer.sharePromotion`).
-- `isValid(promotionID)`: shared and today is within its dates. `getPromotion`, `getDiscountType`, `getDiscountValue` are used by `Order.calculateDiscount`; `trackEngagement` counts the orders that used it. A promotion can have a customer code (`setPromotionCode`); the website finds it with `getPromotionByCode` and applies it with `applyPromotion`.
-
 ## Manage Inventory (UC 04)
 
 The manager works through the InventoryUI screen. Each action follows its Milestone 4 sequence diagram:
@@ -158,6 +153,11 @@ Business rules used:
 - Saving a quantity also updates the inventory's `lastUpdated` date, so the Inventory Report shows the new stock right away.
 
 `Store.generateDailySales(storeID)` returns today's Sales Report for the store (completed orders of the day).
+
+## Manage Promotions (UC 05)
+
+- `createPromotion(...)` fills in a new promotion; `saveDraft` keeps it as a draft, `editDraft` changes a draft, `sharePromotion(promotionID, sharingChannel)` shares it with every customer (`Customer.sharePromotion`).
+- `isValid(promotionID)`: shared and today is within its dates. `getPromotion`, `getDiscountType`, `getDiscountValue` are used by `Order.calculateDiscount`; `trackEngagement` counts the orders that used it. A promotion can have a customer code (`setPromotionCode`); the website finds it with `getPromotionByCode` and applies it with `applyPromotion`.
 
 ## Create Reports (UC 06)
 
